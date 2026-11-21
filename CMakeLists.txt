@@ -29,3 +29,5 @@ add_executable(project2_vigenere
     project2/src/decrypt.h
     project2/src/decrypt.cpp
 )
+
+add_executable(project3_linear project3/src/main.cpp)

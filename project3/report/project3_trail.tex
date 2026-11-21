@@ -1,0 +1,33 @@
+\input{report/style}
+\begin{document}
+\heading{Linear approximation trail}
+Dark arrows mark the selected wires. Positions run from 1 on the left to 6 on the right.
+\begin{center}
+\begin{tikzpicture}[x=1.02cm,y=-.63cm,wire/.style={gray!55},active/.style={ink,very thick,->,>=stealth}]
+\foreach \i in {1,...,6}{
+ \draw[wire] (\i,0)--(\i,4) (\i,6)--(\i,10) (\i,12)--(\i,17);
+}
+\foreach \i/\j in {1/1,2/4,3/5,4/2,5/3,6/6}{
+ \draw[wire] (\i,4)--(\j,6) (\i,10)--(\j,12);
+}
+\foreach \y/\k in {1/1,7/2,13/3,16/4}{
+ \draw[fill=white] (.65,\y-.3) rectangle (6.35,\y+.3);
+ \node[right] at (6.5,\y) {$\oplus K_{\k}$};
+}
+\foreach \y/\r in {3/1,9/2,15/3}{
+ \foreach \x/\n in {2/1,5/2}{
+ \draw[fill=white] (\x-1.35,\y-.45) rectangle (\x+1.35,\y+.45);
+ \node at (\x,\y) {$S_{\r\n}$};}}
+\foreach \i in {1,2,4,5}{\draw[active] (\i,0)--(\i,2.52);}
+\foreach \i/\j in {1/1,4/2}{\draw[active] (\i,3.48)--(\i,4)--(\j,6)--(\j,8.52);}
+\draw[active] (1,9.48)--(1,14.05);
+\foreach \y/\l in {0/P,2/A,4/B,6/D,8/E,10/F,12/G,14/H,15.65/J,17/C}
+ \node[left] at (.55,\y) {$\l$};
+\foreach \i in {1,...,6}{\node[above,font=\scriptsize] at (\i,0){\i};}
+\node[right,text=ink] at (1.12,14) {$H_1$};
+\end{tikzpicture}
+\end{center}
+\textbf{Active masks.} Each active box uses input \texttt{110} and output
+\texttt{100}. The three centered entries are all $-4$. Their combined
+bias is $-1/2$ before key mixing. The endpoint $H_1$ is the input of $S_{31}$.
+\end{document}

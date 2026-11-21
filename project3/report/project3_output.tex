@@ -1,0 +1,64 @@
+\input{report/style}
+\begin{document}
+\heading{Linear cryptanalysis of a six-bit SPN}
+\parttitle{1}{Normalized linear approximation table}
+For masks $a,b$, let $N_L(a,b)$ count the inputs $x$ for which
+$a\cdot x=b\cdot S(x)$, where each dot product is taken modulo two.
+The entries below are $N_L(a,b)-4$. Rows give hexadecimal input masks
+and columns give hexadecimal output masks.
+\begin{center}
+\BVerbatimInput{results/lat.txt}
+\end{center}
+For example, mask pair $(6,4)$ tests $x_1\oplus x_2=y_1$.
+In input order 0 through 7, the two sides read \texttt{00111100}
+and \texttt{11000011}. They disagree on every input, giving $0-4=-4$.
+\parttitle{2}{Trail from the plaintext to $H_1$}
+Use $(6,4)$ in each of $S_{11},S_{12}$, and $S_{21}$. The plaintext wires
+$P_1,P_2,P_4,P_5$ enter the two first-round boxes after $K_1$ mixing.
+Their selected outputs $B_1,B_4$ route to $D_1,D_2$. After $K_2$
+mixing, $S_{21}$ maps the selected input parity to $F_1$ with a constant
+complement. Wire $F_1$ goes to $G_1$, and mixing $K_3$ gives $H_1$.
+The companion trail diagram traces the wires.
+\parttitle{3}{Total bias}
+Each of the three active boxes has $\epsilon=-4/8=-1/2$.
+The piling-up expression gives $2^{3-1}(-1/2)^3=-1/2$.
+Here the relation is exact because each box contributes a constant error bit of one.
+Writing $K_{r,i}$ for bit $i$ of subkey $r$, define
+\[
+ q=K_{1,1}\oplus K_{1,2}\oplus K_{1,4}\oplus K_{1,5}
+ \oplus K_{2,1}\oplus K_{2,2}\oplus K_{3,1}.
+\]
+Then $P_1\oplus P_2\oplus P_4\oplus P_5\oplus H_1=1\oplus q$.
+The bias of the observable zero event is $-1/2$ if $q=0$ and $+1/2$ if $q=1$.
+\newpage
+\parttitle{4}{Final-round counters}
+For each candidate $k$, undo the last key mixing on the left ciphertext
+block and set $H_1$ to the first bit of $S^{-1}((C_1C_2C_3)\oplus k)$.
+Count one whenever $P_1\oplus P_2\oplus P_4\oplus P_5\oplus H_1=0$.
+The six parity columns use the following pairs in order.
+\begin{center}
+\begin{tabular}{lcc}
+Pair & Plaintext & Ciphertext\\ \hline
+1 & 100111 & 100100\\2 & 000111 & 110010\\3 & 001100 & 111001\\
+4 & 011000 & 011101\\5 & 001000 & 001101\\6 & 011010 & 101001
+\end{tabular}
+\end{center}
+\begin{center}
+\BVerbatimInput{results/counters.txt}
+\end{center}
+For pair 1 and guess \texttt{000}, the left ciphertext block is
+\texttt{100}. Its inverse S-box input is \texttt{111}, giving $H_1=1$.
+The selected plaintext bits have parity one, so the expression equals zero.
+\parttitle{5}{First and third bits of $K_4$}
+The exact trail requires a constant parity for the correct guess. Only
+\texttt{000} and \texttt{010} produce a constant across all six pairs.
+Both have absolute counter deviation $|c-3|=3$. Their first and third
+bits agree, so $\boxed{K_{4,1}=0,\quad K_{4,3}=0}$.
+\parttitle{6}{Why the second bit is ambiguous}
+For inverse S-box inputs 0 through 7, the leading output bits are
+\texttt{0 0 1 1 1 0 0 1}. Toggling the middle input bit exchanges
+the pairs $(0,2),(1,3),(4,6),(5,7)$. In each pair the leading outputs
+are complements. Changing only the middle key bit therefore complements
+every observed parity and changes the counter from $c$ to $6-c$.
+The unknown $q$ allows either constant, so both middle-bit values fit.
+\end{document}
