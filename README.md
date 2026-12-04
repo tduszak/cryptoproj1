@@ -7,6 +7,7 @@ Small C++17 projects for **Virginia Tech MATH 4175: Cryptography**. Each project
 | [Project 1](project1/README.md) | Division Algorithm, gcd, and Bezout coefficients | Complete; original results and submission files preserved |
 | [Project 2](project2/README.md) | Vigenere cipher analysis and decryption | References and roster confirmed; Part 1 complete; Parts 2-3 pending |
 | [Project 3](project3/README.md) | Linear cryptanalysis of a six-bit SPN | Complete; three submission PDFs prepared |
+| [Project 4](project4/README.md) | Differential cryptanalysis of the same SPN | Complete; source, results, and five submission PDFs |
 
 ## Repository Layout
 
@@ -44,13 +45,20 @@ cryptoproj1/
 │       ├── ciphertext.cpp
 │       ├── coincidence.h
 │       └── coincidence.cpp
-└── project3/
+├── project3/
+│   ├── README.md
+│   ├── data/known_pairs.txt
+│   ├── src/main.cpp
+│   ├── results/               # saved program output and tables
+│   ├── report/                # PDF sources
+│   └── submission/            # code, answers, and diagram PDFs
+└── project4/
     ├── README.md
-    ├── data/known_pairs.txt
+    ├── data/known_quadruples.txt
     ├── src/main.cpp
-    ├── results/               # saved program output and tables
-    ├── report/                # PDF sources
-    └── submission/            # code, answers, and diagram PDFs
+    ├── results/report.txt
+    ├── report/make_pdfs.py
+    └── submission/            # code, answers, and three trail PDFs
 ```
 
 Generated files live in `build/`, which is ignored by Git and omitted from the source tree above. Project 1's `output/` directory is a tracked archive, not a scratch directory.
@@ -66,6 +74,7 @@ cmake --build build
 ./build/project1_submission
 ./build/project2_vigenere project2/data/ciphertext.txt
 ./build/project3_linear project3/data/known_pairs.txt
+./build/project4_differential project4/data/known_quadruples.txt
 ```
 
 | Executable | Purpose |
@@ -74,6 +83,7 @@ cmake --build build
 | `build/cryptoproj1` | Original multi-file Project 1 implementation, retained for reference |
 | `build/project2_vigenere` | Project 2 Part 1: all 21 coincidence indices and key-length comparison |
 | `build/project3_linear` | Six-bit SPN approximation table, trail, and key counters |
+| `build/project4_differential` | Six-bit SPN difference distribution table, trails, and weighted key scores |
 
 Project 2 analyzes the supplied **1,260-letter ciphertext** for key lengths 6, 7, and 8. The results support length 7: its mean IC is **0.067225326**, compared with **0.041679957** and **0.041429441** for lengths 6 and 8. See the [full 21-value Part 1 report](project2/PART1_RESULTS.md).
 

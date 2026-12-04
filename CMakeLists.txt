@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.10)
 
 project(cryptoproj1 LANGUAGES CXX)
 
-# Use the same portable language standard for both projects.
+# Use the same portable language standard for all projects.
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -31,3 +31,5 @@ add_executable(project2_vigenere
 )
 
 add_executable(project3_linear project3/src/main.cpp)
+
+add_executable(project4_differential project4/src/main.cpp)
