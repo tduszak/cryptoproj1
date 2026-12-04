@@ -1,5 +1,5 @@
-// Nguyen Nguyen, Spencer Steadman, Tanishqa Gautam, Tyler Duszak
-// MATH 4175, Project 4. Position 1 is the most significant bit.
+// Nguyen Nguyen  Spencer Steadman  Tanishqa Gautam  Tyler Duszak
+// MATH 4175 Project 4 with bits numbered from the left
 #include <algorithm>
 #include <array>
 #include <bitset>
@@ -18,7 +18,7 @@ namespace {
 using Box = std::array<int, 8>;
 using DifferenceTable = std::array<Box, 8>;
 
-// The substitution and wire destinations are those of Project 3.
+// This uses the same S-box and wiring as Project 3
 constexpr Box sbox{6, 5, 1, 0, 3, 2, 7, 4};
 constexpr std::array<int, 6> destination{1, 4, 5, 2, 3, 6};
 constexpr int input_difference = 0b000001;
@@ -31,13 +31,13 @@ struct Quadruple {
 
     int ciphertext_difference() const { return y ^ y_star; }
 
-    // All three trails leave the left input to S31 unchanged.
+    // The left half stays the same on all three trails
     bool passes_filter() const { return (ciphertext_difference() >> 3) == 0; }
 };
 
 struct Trail {
     int b, e, f, h;
-    std::array<int, 4> counts;  // S11, S12, S21, S22
+    std::array<int, 4> counts;  // Counts for S11 S12 S21 and S22 in that order
 
     int numerator() const {
         return std::accumulate(counts.begin(), counts.end(), 1, std::multiplies<int>{});
@@ -103,8 +103,8 @@ int permute(int bits) {
 }
 
 Trail find_trail(const DifferenceTable& table, int h) {
-    // K1, K2, and K3 XORs cancel in differences. The self-inverse
-    // permutation fixes F from H, so only the first output B is free.
+    // The first three keys cancel when we take XOR differences
+    // The second permutation is its own inverse so H tells us F
     const int f = permute(h);
     Trail best{};
     for (int b = 0; b < 64; ++b) {
@@ -113,7 +113,7 @@ Trail find_trail(const DifferenceTable& table, int h) {
             table[input_difference >> 3][b >> 3], table[input_difference & 7][b & 7],
             table[e >> 3][f >> 3], table[e & 7][f & 7]
         }};
-        // Four equally sized S-box domains give all candidates the same denominator.
+        // The denominator is the same for every trail
         if (candidate.numerator() > best.numerator())
             best = candidate;
     }
@@ -133,7 +133,7 @@ Scores score_suffixes(const std::vector<Quadruple>& rows, const Trails& trails) 
             continue;
 
         for (int key = 0; key < 8; ++key) {
-            // The guess undoes K4 on both right blocks before undoing S32.
+            // We undo the guessed key on both right halves before reversing S32
             const int h = inverse[(row.y & 7) ^ key];
             const int h_star = inverse[(row.y_star & 7) ^ key];
             for (std::size_t i = 0; i < trails.size(); ++i)
@@ -209,7 +209,7 @@ void print_report(const DifferenceTable& table, const Trails& trails,
     std::cout << '\n';
 }
 
-} // namespace
+}
 
 int main(int argc, char** argv) {
     try {

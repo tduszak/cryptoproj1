@@ -287,7 +287,7 @@ def trail_pdf(roster, row, number):
 
 def main():
     source = (PROJECT / "src/main.cpp").read_text().splitlines()
-    roster = source[0].removeprefix("// ")
+    roster = ", ".join(source[0].removeprefix("// ").split("  "))
     ddt, trails, tuples, scores, suffix = read_results()
     source_pdf(roster, source)
     output_pdf(roster, ddt, trails, tuples, scores, suffix)
